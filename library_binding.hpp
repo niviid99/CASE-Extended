@@ -7,7 +7,7 @@
 
 namespace LB {
 
-using LibLoaderFunction = void (*)(const unsigned char *, std::size_t);
+using LibLoaderFunction = void (*)(const unsigned char *, unsigned int);
 
 template <typename T> class Result {
   public:

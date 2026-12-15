@@ -8,3 +8,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 raylib-ffi = "5.5.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1
