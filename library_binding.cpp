@@ -22,7 +22,7 @@ SimpleResult LibLoaderX::sym_and_call(std::string_view function_name, std::strin
     if (symed != nullptr) {
         unsigned char buffer[512]{};
         memcpy(buffer, arg.data(), arg.size() > 512 ? 512 : arg.size());
-        symed(buffer, arg.size() > 512 ? 512 : arg.size());
+        symed(buffer, std::strlen((const char *)buffer));
         return SimpleResult::Ok;
     } else {
         return SimpleResult::Err;
