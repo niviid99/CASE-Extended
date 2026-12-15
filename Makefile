@@ -21,6 +21,10 @@ install_local: $(TARGET)
 	@mkdir -p $$HOME/.local/bin
 	cp $(TARGET) $$HOME/.local/bin
 
+release:
+	mkdir -p releases/dep
+	cp libraries/*.so releases/dep
+	cp case++ releases/dep
 
 libs:
 	cd libraries && make
