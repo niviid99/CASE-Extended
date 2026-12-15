@@ -1,2 +1,5 @@
-libx_load ./libtest.so
-libx_call print HelloWorld
+libx_load ../libraries/libraycase_rs.so
+
+libx_call rl_init_window 800|600|TestWindow
+libx_call rl_mainloop NULL
+libx_call rl_close_window NULL
