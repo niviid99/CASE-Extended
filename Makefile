@@ -17,7 +17,12 @@ build_trash/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) -c -o $@ $< $(CXXFLAGS)
 
-libraries:
+install_local: $(TARGET)
+	@mkdir -p $$HOME/.local/bin
+	cp $(TARGET) $$HOME/.local/bin
+
+
+libs:
 	cd libraries && make
 
 clean:

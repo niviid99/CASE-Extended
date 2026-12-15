@@ -459,7 +459,7 @@ int main(int argc, char *argv[]) {
         std::string stroka = trim(lines[i]);
         if (stroka.empty())
             continue;
-        if (stroka.rfind("//", 0) == 0)
+        if (stroka.rfind("#", 0) == 0)
             continue;
 
         if (inside_class) {

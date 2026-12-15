@@ -1,3 +1,5 @@
+#!../case++
+
 libx_load ../libraries/libraycase_rs.so
 
 libx_call rl_init_window 800|600|TestWindow
