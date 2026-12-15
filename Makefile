@@ -1,17 +1,27 @@
 CXX = clang++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2 
-TARGET = go
-SRCS = \
+CXXFLAGS = -std=c++20 -Wall -Wextra -O2 
+LDFLAGS = -std=c++20 -O2
+TARGET = case++
+SRC = \
 main.cpp \
 library_binding.cpp \
-libloader_sup.cpp 
+libloader_sup.cpp
+OBJ = $(SRC:%.cpp=build_trash/%.o)
 
 all: $(TARGET)
 
-$(TARGET): $(SRCS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS)
+$(TARGET): $(OBJ)
+	$(CXX) -o $@ $^ $(LDFLAGS)
+
+build_trash/%.o: %.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) -c -o $@ $< $(CXXFLAGS)
+
+libraries:
+	cd libraries && make
 
 clean:
+	rm -rf build_trash
 	rm -f $(TARGET)
 
 .PHONY: all run clean
