@@ -1,61 +1,63 @@
+# CASE-Extended
+### fork of [original CASE](https://github.com/Hlock-creator/CASE) which makes it better
+
 ## PRINT
 ```
-print "текст"
+print "text"
 ```
 
-## ПЕРЕМЕННАЯ
+## VARIABLES
 ```
-set название = число/текст
+set variable = *integer/text*
 ```
 
-## ВВОД ТЕКСТА ИЗ ТЕРМИНАЛА
+## GET INPUT FROM STDIN
 ```
-ent название
+ent variable 
 ```
 
 ## IF ELSE
 ```
-if *условие*
-*то что нужно сделать*
-else *(не обязательно)*
-*то что нужно делать*
+if *condition*
+*something*
+else *condition*
+*something*
 endif
 ```
 
+## MATH
+```
+math variable = *number/variable* -+/* *number/variable*
+```
 
-## МАТЕМАТИКА
+## OOP
 ```
-math *название_переменной_результата* = *число/переменная* -+/* *число/переменная*
-```
-
-## ООП
-```
-Class *название* {
-  set *название* = *текст/число*
+Class *name* {
+  set variable = *text/number*
 }
-new *имя_класса* *имя_объекта*
+new *name* *object name*
 ```
 
-## ПРИМЕР:
+## EXAMPLE:
 ```
 Class Player{
   set healt = 100
   set damage = 20
 }
-new Player hero (теперь у hero есть healt = 100 и damage = 20)
-new Player enemy (теперь у enemy тоже есть healt = 100 и damage = 20)
-math enemy.healt = enemy.healt - player.damage  (player бьет по enemy и enemy теряет ХП)
-print enemy.healt (выводит что enemy.healt = 80)
+new Player hero
+new Player enemy
+math enemy.healt = enemy.healt - player.damage
+print enemy.healt 
 ```
 
 ## WHILE
 ```
-while *условие* {
-  *то что нужно сделать*
+while *condition* {
+  *something*
 }
 ```
 
-## ПРИМЕР:
+## EXAMPLE:
 ```
 set a = 20
 
@@ -65,39 +67,36 @@ while a = 20 {
 ```
 
 
-## РАБОТА С ФАЙЛАМИ
+## WORK WITH FILES
 ```
-write "имя_файла" *текст*  // создает файл и записывает в него текст/числа и т.д.
-read "имя_файла" *переменная*  // читает что написано в файле и записывает содержимое в переменную
-delete "имя_файла"  // удаляет файл
+write "filename" *text*
+read "filename" *variable*  
+delete "filename"  
 ```
 
-## ЗАГРУЗКА ДИНАМИЧЕСКИХ БИБЛИОТЕК
+## DYNAMIC LIBRARIES
 ```
 libx_load liblibrary.so
 libx_call testfunction testArgument
 ```
 
-## НАПИСАНИЕ ДИНАМИЧЕСКИХ БИБЛИОТЕК
-Пример функции на `С`
+## HOW TO CREATE DYNAMIC LIBRARIES
+`С` example
 ```C
-extern void print(const unsigned char *arg, size_t size) { // ОБЯЗАТЕЛЬНО ТОЛЬКО ТАКОЙ ВИД
-                                                 // ДРУГИЕ АРГУМЕНТЫ И ВОЗВРАЩАЕМЫЙ ТИП НЕ ПОДДЕРЖИВАЮТСЯ
+extern void print(const unsigned char *arg, size_t size) { 
   printf("%s\n", (const char *)arg);
 }
 ```
-Пример функции на `C++`
+`C++` example
 ```C++
-extern "C" void print(const unsigned char *arg, size_t size) { // ОБЯЗАТЕЛЬНО ТОЛЬКО ТАКОЙ ВИД
-                                                 // ДРУГИЕ АРГУМЕНТЫ И ВОЗВРАЩАЕМЫЙ ТИП НЕ ПОДДЕРЖИВАЮТСЯ
+extern "C" void print(const unsigned char *arg, size_t size) { 
   printf("%s\n", (const char *)arg);
 }
 ```
-Пример функции на `Rust`
+`Rust` example
 ```Rust
 #[unsafe(no_mangle)]
-pub extern "C" fn print(arg: *const u8, size: usize) { // ОБЯЗАТЕЛЬНО ТОЛЬКО ТАКОЙ ВИД
-                                                // ДРУГИЕ АРГУМЕНТЫ И ВОЗВРАЩАЕМЫЙ ТИП НЕ ПОДДЕРЖИВАЮТСЯ
-  // *Приведение в &str из указателя и вывод с println!()*
+pub extern "C" fn print(arg: *const u8, size: usize) { 
+  // *To &str from pointer and println!()*
 }
 ```
