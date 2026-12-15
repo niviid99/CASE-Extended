@@ -10,38 +10,37 @@ namespace LB {
 using LibLoaderFunction = void (*)(const unsigned char *, std::size_t);
 
 template <typename T> class Result {
-public:
-  static Result Ok(std::unique_ptr<T> value) {
-    Result<T> x;
-    x.m_isok = true;
-    x.m_value = std::move(value);
-    return x;
-  }
-  static Result Err() {
-    Result<T> x;
-    x.m_isok = false;
-  }
+  public:
+    static Result Ok(std::unique_ptr<T> value) {
+        Result<T> x;
+        x.m_isok = true;
+        x.m_value = std::move(value);
+        return x;
+    }
+    static Result Err() {
+        Result<T> x;
+        x.m_isok = false;
+    }
 
-  bool is_ok() { return m_isok; }
-  std::unique_ptr<T> get() { return std::move(m_value); }
+    bool is_ok() { return m_isok; }
+    std::unique_ptr<T> get() { return std::move(m_value); }
 
-private:
-  bool m_isok;
-  std::unique_ptr<T> m_value = nullptr;
+  private:
+    bool m_isok;
+    std::unique_ptr<T> m_value = nullptr;
 };
 
 enum class SimpleResult { Ok, Err };
 
 class LibLoaderX {
-public:
-  static Result<LibLoaderX> load(std::string_view filename);
+  public:
+    static Result<LibLoaderX> load(std::string_view filename);
 
-  ~LibLoaderX();
+    ~LibLoaderX();
 
-  SimpleResult sym_and_call(std::string_view function_name,
-                            std::string_view arg);
+    SimpleResult sym_and_call(std::string_view function_name, std::string_view arg);
 
-private:
-  void *m_dylibhandler = nullptr;
+  private:
+    void *m_dylibhandler = nullptr;
 };
 }; // namespace LB
