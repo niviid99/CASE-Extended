@@ -1,0 +1,2 @@
+libx_load ./libtest.so
+libx_call print HelloWorld
